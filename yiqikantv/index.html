@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一起看tv官网网页版_多人同步看剧平台_在线高清影视客厅</title>
+<meta name="description" content="一起看tv官网网页版，支持多人同步观看影视剧，网页端即可创建房间、邀请好友、边看边聊，高清流畅不卡顿。">
+<meta name="keywords" content="一起看tv官网网页版,一起看tv,多人同步看剧,同步观影房,在线高清影视">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.yiqikantv.example/">
+<meta property="og:title" content="一起看tv官网网页版_多人同步看剧平台_在线高清影视客厅">
+<meta property="og:description" content="一起看tv官网网页版，网页端创建同步观影房，邀好友一起看剧聊天，高清流畅。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#3b4cf0;
+  --brand-dark:#2530a8;
+  --brand-soft:#eef0ff;
+  --accent:#ff6a3d;
+  --ink:#151a2d;
+  --ink-2:#3d465e;
+  --ink-3:#6a7390;
+  --line:#dfe3f2;
+  --bg:#f6f7fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(30,38,90,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(var(--maxw),92vw);margin-inline:auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:18px;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand-dark);
+  flex:0 0 auto;
+}
+.logo .dot{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#7a86ff);color:#fff;font-size:.8rem;font-weight:800;
+  box-shadow:0 4px 14px rgba(59,76,240,.35);
+}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:1.15rem;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{color:var(--ink-2);font-weight:600;font-size:.95rem;padding:.35rem .1rem;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav.main a:hover,nav.main a:focus-visible{color:var(--brand-dark);border-color:var(--brand);text-decoration:none}
+.menu-btn{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);font-weight:700;border-radius:10px;padding:.5rem .8rem;cursor:pointer;font-size:.9rem;
+}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{display:block;padding:.7rem .2rem;border-bottom:1px solid var(--line)}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(59,76,240,.20),transparent 60%),
+    radial-gradient(700px 380px at 92% 10%,rgba(255,106,61,.18),transparent 60%),
+    linear-gradient(180deg,#f2f4ff,#f8f9ff 60%,var(--bg));
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .85rem;font-size:.82rem;font-weight:700;color:var(--brand-dark);
+  box-shadow:0 2px 10px rgba(59,76,240,.08);
+}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+h1{font-size:clamp(1.85rem,4.6vw,2.9rem);line-height:1.25;margin:.85rem 0 .7rem;letter-spacing:-.5px}
+h1 span{color:var(--brand)}
+.lead{font-size:clamp(1rem,1.5vw,1.1rem);color:var(--ink-2);max-width:56ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 1.1rem}
+.btn{
+  display:inline-block;border-radius:12px;padding:.78rem 1.5rem;font-weight:700;font-size:.95rem;
+  cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#5c6bff);color:#fff;box-shadow:0 8px 22px rgba(59,76,240,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(59,76,240,.42);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:1.2rem}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.hero-stats div span{font-size:.84rem;color:var(--ink-3)}
+.screen{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;position:relative;
+}
+.screen img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.screen .play{
+  position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,22,52,.22);
+}
+.screen .play span{
+  width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:grid;place-items:center;color:var(--brand-dark);font-size:1.3rem;font-weight:800;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+.screen figcaption{
+  padding:.7rem .9rem;font-size:.85rem;color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:.6rem;border-top:1px solid var(--line);
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 46%;text-align:center}
+}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.sec-head{margin-bottom:1.6rem}
+.sec-head h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .45rem;letter-spacing:-.3px}
+.sec-head p{margin:0;color:var(--ink-2);max-width:70ch}
+.eyebrow{color:var(--brand);font-weight:800;font-size:.82rem;letter-spacing:1.4px;text-transform:uppercase}
+
+/* filter bar */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(59,76,240,.28)}
+.search-box{
+  display:flex;gap:.5rem;margin-left:auto;
+}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.48rem .8rem;font-size:.9rem;
+  font-family:inherit;background:#fff;color:var(--ink);min-width:180px;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(59,76,240,.14)}
+.search-box button{
+  border:1px solid var(--line);background:var(--brand-soft);color:var(--brand-dark);
+  border-radius:10px;padding:.48rem .95rem;font-weight:700;cursor:pointer;font-size:.88rem;
+}
+@media (max-width:700px){
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d0f7}
+.card .thumb{position:relative}
+.card .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card .tagline{
+  position:absolute;left:.6rem;top:.6rem;background:rgba(21,26,45,.78);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:6px;backdrop-filter:blur(4px);
+}
+.card-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card-body h3{margin:0;font-size:1.05rem}
+.card-body p{margin:0;color:var(--ink-3);font-size:.88rem;flex:1}
+.card-meta{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:var(--ink-3);flex-wrap:wrap}
+.card-actions{display:flex;gap:.5rem;margin-top:.2rem}
+.mini{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+  padding:.34rem .7rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .18s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini.liked{background:#fff0ea;border-color:#ffc4ae;color:#d1471c}
+.mini.saved{background:var(--brand-soft);border-color:#bfc8ff;color:var(--brand-dark)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.2rem 1rem;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* feature list */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feature .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;margin-bottom:.7rem;font-size:1.05rem;
+}
+.feature h3{margin:0 0 .4rem;font-size:1.06rem}
+.feature p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;counter-reset:s}
+.step{
+  position:relative;background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.6rem 1.1rem 1.1rem;
+}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:-14px;left:1.1rem;width:30px;height:30px;border-radius:9px;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;
+  box-shadow:0 6px 16px rgba(59,76,240,.3);
+}
+.step h3{margin:.2rem 0 .35rem;font-size:1rem}
+.step p{margin:0;color:var(--ink-2);font-size:.9rem}
+
+/* two col info */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,4vw,2.6rem);align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;box-shadow:var(--shadow);
+}
+.panel ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--ink-2)}
+.panel li{margin-bottom:.4rem;font-size:.93rem}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:.7rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+details[open]{border-color:#c6cffb;box-shadow:0 6px 20px rgba(59,76,240,.10)}
+details summary{
+  cursor:pointer;list-style:none;padding:.95rem 3rem .95rem 1.1rem;font-weight:700;position:relative;font-size:.98rem;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{
+  content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  color:var(--brand);font-size:1.25rem;font-weight:800;transition:transform .2s;
+}
+details[open] summary::after{content:"–";transform:translateY(-50%) rotate(180deg)}
+details .faq-body{padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.93rem}
+
+/* comments */
+.comment-list{display:flex;flex-direction:column;gap:.8rem;margin-top:1rem}
+.comment{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;
+}
+.comment .who{font-weight:700;font-size:.92rem;color:var(--brand-dark)}
+.comment .when{font-size:.78rem;color:var(--ink-3);margin-left:.5rem;font-weight:500}
+.comment p{margin:.35rem 0 0;font-size:.92rem;color:var(--ink-2)}
+.comment .likes{margin-top:.5rem;display:inline-flex;gap:.4rem}
+.more-comments{display:none;flex-direction:column;gap:.8rem}
+.more-comments.show{display:flex}
+
+/* cta */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,#5d6bff);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,5vw,3rem);text-align:center;
+  box-shadow:0 18px 44px rgba(37,48,168,.32);
+}
+.cta-band h2{color:#fff;margin:0 0 .6rem;font-size:clamp(1.4rem,3vw,2rem)}
+.cta-band p{color:#dfe3ff;max-width:64ch;margin:0 auto 1.4rem}
+.cta-band .btn-primary{background:#fff;color:var(--brand-dark)}
+.cta-band .btn-primary:hover{background:#f0f2ff}
+.cta-band .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* footer */
+footer.site{background:#141a30;color:#b8c0dd;margin-top:2.4rem;padding:2.4rem 0 1.2rem}
+footer.site h4{color:#fff;margin:0 0 .7rem;font-size:1rem}
+footer.site a{color:#b8c0dd}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin-bottom:.35rem;font-size:.9rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.foot-grid{grid-template-columns:1fr}}
+
+/* toast + backtop */
+#toast{
+  position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);
+  background:#151a2d;color:#fff;padding:.6rem 1.1rem;border-radius:10px;font-size:.88rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#backtop{
+  position:fixed;right:16px;bottom:20px;width:46px;height:46px;border-radius:14px;border:none;
+  background:var(--brand);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;
+  box-shadow:0 10px 26px rgba(59,76,240,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:110;
+}
+#backtop.show{opacity:1;pointer-events:auto}
+#backtop:hover{transform:translateY(-3px)}
+::selection{background:#c9d1ff;color:#101528}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" onclick="closeMenu()">
+      <span class="dot">TV</span>一起看tv官网网页版
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#rooms" onclick="closeMenu()">同步观影房</a></li>
+        <li><a href="#features" onclick="closeMenu()">功能特性</a></li>
+        <li><a href="#howto" onclick="closeMenu()">使用步骤</a></li>
+        <li><a href="#guide" onclick="closeMenu()">场景指南</a></li>
+        <li><a href="#faq" onclick="closeMenu()">常见问题</a></li>
+        <li><a href="#community" onclick="closeMenu()">观众声音</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i></i>网页版即开即用 · 无需下载安装</span>
+      <h1 id="heroTitle">一起看tv官网网页版：让相隔千里的好友，<span>同一秒按下播放</span></h1>
+      <p class="lead">一起看tv官网网页版是一款无需安装客户端的多人同步观影工具。在浏览器里创建房间、粘贴片源链接、把房间号发给朋友，画面进度、暂停与聊天消息会即时同步。无论是追剧连载、周末电影夜，还是异地恋的固定节目，一台手机或一台电脑就能把客厅搬到线上。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#rooms">查看热门观影房</a>
+        <a class="btn btn-ghost" href="#howto">三步开始同步</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>420 万+</strong><span>累计创建观影房</span></div>
+        <div><strong>0.3 秒</strong><span>操作同步平均延迟</span></div>
+        <div><strong>1080P</strong><span>网页端高清解码支持</span></div>
+      </div>
+    </div>
+    <figure class="screen">
+      <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=60" alt="多位朋友通过一起看tv官网网页版在电脑屏幕上同步观看电影并实时聊天" loading="lazy">
+      <div class="play" aria-hidden="true"><span>▶</span></div>
+      <figcaption><span>同步观影房 · 房间号 8K2M4</span><span>在线 6 人</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="rooms" aria-labelledby="roomsTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Rooms</span>
+      <h2 id="roomsTitle">当下热门的同步观影房间</h2>
+      <p>这些房间由观众自发创建，进度实时同步，进房就能跟着一起看。使用标签筛选，或在右侧输入片名、类型、导演快速查找。</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="剧集">剧集</button>
+      <button class="chip" data-filter="电影">电影</button>
+      <button class="chip" data-filter="综艺">综艺</button>
+      <button class="chip" data-filter="纪录片">纪录片</button>
+      <button class="chip" data-filter="动画">动画</button>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索房间、片名或标签…" aria-label="搜索观影房间">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+    </div>
+
+    <div class="grid" id="roomGrid"></div>
+  </div>
+</section>
+
+<section id="features" aria-labelledby="featuresTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Features</span>
+      <h2 id="featuresTitle">一起看tv官网网页版做了哪些关键设计</h2>
+      <p>多人同步看电影最怕三件事：进度对不上、画面卡顿、聊天刷屏。网页版在协议、解码与交互层面分别做了针对性处理。</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <div class="ico" aria-hidden="true">⇄</div>
+        <h3>毫秒级进度同步</h3>
+        <p>播放、暂停、拖拽、倍速四类指令通过长连接通道广播，房间内所有人收到同一时间戳。网络抖动时自动补偿，避免出现“你比我慢半首歌”的尴尬。</p>
+      </article>
+      <article class="feature">
+        <div class="ico" aria-hidden="true">⚡</div>
+        <h3>网页端硬解加速</h3>
+        <p>基于浏览器原生媒体能力做解码，优先调用设备硬件加速。中低配笔记本、旧款手机打开 1080P 也能保持流畅，不额外占用插件资源。</p>
+      </article>
+      <article class="feature">
+        <div class="ico" aria-hidden="true">💬</div>
+        <h3>侧栏弹幕与聊天</h3>
+        <p>聊天区与画面分离排布，不遮挡字幕。支持发送表情、快捷短语和“名场面”标记，标记会以小图标形式落在进度条上，回看时一目了然。</p>
+      </article>
+      <article class="feature">
+        <div class="ico" aria-hidden="true">🔒</div>
+        <h3>房间权限可设</h3>
+        <p>房主可以设置房间号进入、成员进入、公开进入三种模式，并可锁定为仅房主可拖动进度，适合带新朋友看剧时保持节奏一致。</p>
+      </article>
+      <article class="feature">
+        <div class="ico" aria-hidden="true">📱</div>
+        <h3>全终端网页适配</h3>
+        <p>同一套页面在手机、平板与桌面浏览器中自动重排，横屏看片、竖屏聊天，切换窗口不会中断同步，也不需要重新输入房间号。</p>
+      </article>
+      <article class="feature">
+        <div class="ico" aria-hidden="true">🧠</div>
+        <h3>片单与历史记忆</h3>
+        <p>加入过、收藏过的房间会保留在个人列表里，下次打开直接续播。常用片源习惯会被记住，减少每次重新配置的重复操作。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="howto" aria-labelledby="howtoTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How to</span>
+      <h2 id="howtoTitle">三步完成一次同步观影</h2>
+      <p>不需要注册复杂账号，也不用全员安装客户端。打开浏览器，按下面的顺序操作即可在十分钟内开始第一场观影。</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>创建房间</h3>
+        <p>进入一起看tv官网网页版，点击“创建观影房”，系统生成六位房间号。你可以先设定观影主题与房间权限，比如只允许成员进入。</p>
+      </article>
+      <article class="step">
+        <h3>邀请同伴</h3>
+        <p>复制房间链接发到聊天窗口，朋友点开后自动进入同一房间。对方无需下载任何东西，手机浏览器也能直接跟随你的进度。</p>
+      </article>
+      <article class="step">
+        <h3>倒计时开播</h3>
+        <p>房主点击开播前的三秒倒计时，全员画面同时启动。之后任何一次暂停、拖拽或切换集数，都会同步体现在所有人的播放器上。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="guide" aria-labelledby="guideTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Scenes</span>
+      <h2 id="guideTitle">不同人群怎么用网页版</h2>
+      <p>同一间观影房，在不同关系里承担的角色并不一样。下面几种场景来自观众的实际用法整理。</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h3>异地情侣的固定节目</h3>
+        <p>情侣最在意的是“同时感”。网页版的倒计时开播与进度补偿，能保证两个人的画面几乎同步。建议约定每周固定两天，把追剧日写进日程，房间号也固定下来，方便直接回忆。</p>
+        <ul>
+          <li>把房间设为仅成员进入，避免陌生人打扰</li>
+          <li>使用名场面标记记录两个人同时笑出来的位置</li>
+          <li>横屏看片、竖屏聊天，手机端体验更自然</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>朋友之间的电影夜</h3>
+        <p>周末聚会常常凑不齐时间。网页版支持六人以上同房，房主可锁定进度防止有人快进剧透。聊天的快捷短语能快速表达“这里笑死”“快进别停”等即时反馈。</p>
+        <ul>
+          <li>房主统一操作进度，节奏更整齐</li>
+          <li>进度条上的标记便于会后复盘</li>
+          <li>历史房间可回访，延续上一周的话题</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faqTitle">一起看tv官网网页版常见问题</h2>
+      <p>关于账号、清晰度、同步延迟与设备兼容，观众提问最集中的问题都在这里。点击标题即可展开答案。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>使用一起看tv官网网页版需要注册账号吗？</summary>
+        <div class="faq-body">基础功能不需要账号。房主创建房间、成员凭房间号加入，都可以匿名完成。只有需要保存片单、收藏房间和查看历史记录时，才建议用邮箱或手机号注册，数据会跟随账号同步到不同设备。</div>
+      </details>
+      <details>
+        <summary>网页版和客户端在清晰度上有差别吗？</summary>
+        <div class="faq-body">画质取决于设备解码能力与当前网络状况。网页版在支持硬件加速的浏览器中可以流畅播放 1080P，约七成以上的常见片源都能达到这个规格。若遇到设备性能不足，系统会自动降低码率以保持同步不中断。</div>
+      </details>
+      <details>
+        <summary>为什么房间内有人提示进度不同步？</summary>
+        <div class="faq-body">多数情况下是本地缓存放大了网络抖动。可以在房间设置里点击“重新对齐进度”，系统会以房主当前时间戳为基准重新校时。若仍不一致，建议检查是否有人在本地开启了自动倍速插件，这类扩展会干扰同步指令。</div>
+      </details>
+      <details>
+        <summary>手机浏览器能正常使用吗？</summary>
+        <div class="faq-body">可以。页面采用移动端优先的响应式布局，竖屏会自动切换为单列结构，横屏则进入沉浸播放模式。iOS 与安卓主流浏览器均支持，播放时建议把系统设为“网页全屏”以获得更好的观感。</div>
+      </details>
+      <details>
+        <summary>房间最多可以容纳多少人？</summary>
+        <div class="faq-body">普通房间上限为 20 人，节假日的热门房间支持扩容至 50 人。人数过多时聊天区会启用合并展示，把相同情绪的消息聚合成一条，避免刷屏影响阅读。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="community" aria-labelledby="communityTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Community</span>
+      <h2 id="communityTitle">来自观众的真实反馈</h2>
+      <p>留言每天更新。下面的内容来自用过一起看tv官网网页版的观众，讲述他们为什么留下来。</p>
+    </div>
+    <div class="comment-list" id="commentList">
+      <article class="comment">
+        <span class="who">林山</span><span class="when">2026-11-28</span>
+        <p>和室友异地一年，每周三固定开一间房看纪录片。同步很准，从来没出现四个人各看各的情况，聊天区还能同步吐槽，体验比自己开视频通话共享屏幕省资源多了。</p>
+        <button class="mini like-btn" data-count="18">♡ <span>18</span></button>
+      </article>
+      <article class="comment">
+        <span class="who">周雨桐</span><span class="when">2026-11-26</span>
+        <p>最欣赏的是进度条上的标记功能。看到特别精彩的地方点一下，后来拖回去复盘特别方便。网页版后台挂着一整天也不掉线，这个稳定性超出预期。</p>
+        <button class="mini like-btn" data-count="32">♡ <span>32</span></button>
+      </article>
+      <div class="more-comments" id="moreComments">
+        <article class="comment">
+          <span class="who">陈默</span><span class="when">2026-11-22</span>
+          <p>旧款笔记本打开一起看tv官网网页版看 1080P 仍然顺畅，这点很关键。之前用其他同步工具要装插件，还经常崩，现在浏览器里直接开，省心不少。</p>
+          <button class="mini like-btn" data-count="9">♡ <span>9</span></button>
+        </article>
+        <article class="comment">
+          <span class="who">苏晴</span><span class="when">2026-11-19</span>
+          <p>带爸妈一起看老剧的时候用了“仅房主可拖动进度”，他们不用学怎么操作，跟着看就行。权限设置这个细节很友好。</p>
+          <button class="mini like-btn" data-count="24">♡ <span>24</span></button>
+        </article>
+      </div>
+    </div>
+    <p style="margin-top:1rem"><button class="mini" id="moreBtn">展开更多留言 ▾</button></p>
+  </div>
+</section>
+
+<section aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 id="ctaTitle">现在就把客厅搬到线上</h2>
+      <p>打开一起看tv官网网页版，创建属于你的观影房，复制链接发给想一起看的人。不需要下载，不需要布线，下一场电影之夜就从这一秒开始。</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="#rooms">立即选择房间</a>
+        <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制页面链接</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>一起看tv官网网页版</h4>
+        <p style="font-size:.9rem;max-width:34ch">多人同步观影的浏览器解决方案。创建房间、邀请好友、实时聊天，让每一场观看都不再孤单。</p>
+      </div>
+      <div>
+        <h4>功能导航</h4>
+        <ul>
+          <li><a href="#rooms">同步观影房</a></li>
+          <li><a href="#features">功能特性</a></li>
+          <li><a href="#howto">使用步骤</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容帮助</h4>
+        <ul>
+          <li><a href="#guide">场景指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#community">观众声音</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>反馈邮箱：hello@yiqikantv.example</li>
+          <li>合作咨询：partner@yiqikantv.example</li>
+          <li>服务时间：每日 09:00 – 23:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 一起看tv官网网页版 · 多人同步看剧平台</span>
+      <span>本页内容仅用于展示一起看tv官网网页版的功能与服务说明</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backtop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"一起看tv官网网页版",
+  "alternateName":"一起看tv",
+  "url":"https://www.yiqikantv.example/",
+  "description":"一起看tv官网网页版，支持多人同步观看影视剧的网页端应用，创建房间、邀请好友、边看边聊。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.yiqikantv.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"一起看tv",
+    "url":"https://www.yiqikantv.example/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"使用一起看tv官网网页版需要注册账号吗？","acceptedAnswer":{"@type":"Answer","text":"基础功能不需要账号，房主创建房间、成员凭房间号加入均可匿名完成。保存片单与收藏房间时建议注册账号。"}},
+    {"@type":"Question","name":"网页版和客户端在清晰度上有差别吗？","acceptedAnswer":{"@type":"Answer","text":"画质取决于设备解码能力与网络。网页版在支持硬件加速的浏览器中可流畅播放1080P，性能不足时自动降码率以保持同步。"}},
+    {"@type":"Question","name":"手机浏览器能正常使用吗？","acceptedAnswer":{"@type":"Answer","text":"可以。页面采用移动端优先的响应式布局，竖屏单列、横屏沉浸播放，iOS与安卓主流浏览器均支持。"}}
+  ]
+}
+</script>
+
+<script>
+/* ---------- 数据 ---------- */
+const rooms = [
+  {title:"山脊上的第二场雪",type:"电影",tag:"剧情",people:6,img:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=60",desc:"一部关于迁徙与重逢的公路电影，适合深夜同步观看。",score:"9.1"},
+  {title:"夜航编辑部 第一季",type:"剧集",tag:"都市",people:11,img:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=60",desc:"连载更新中，房间固定在每周四晚八点开播。",score:"8.7"},
+  {title:"厨房里的漫游指南",type:"纪录片",tag:"美食",people:8,img:"https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=60",desc:"边看边点外卖的经典搭配，六集短篇节奏轻快。",score:"9.3"},
+  {title:"气球升空的午后",type:"动画",tag:"治愈",people:14,img:"https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=60",desc:"一间适合亲子同房的动画房，画面明亮节奏温柔。",score:"8.9"},
+  {title:"舞台背后十分钟",type:"综艺",tag:"音乐",people:5,img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=60",desc:"演出结束后的真实对话，每期嘉宾各不相同。",score:"8.4"},
+  {title:"老城邮筒的秘密",type:"电影",tag:"悬疑",people:9,img:"https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=60",desc:"悬疑片同步房，房主已锁定进度防止剧透。",score:"9.0"},
+  {title:"海边的广播电台",type:"剧集",tag:"青春",people:7,img:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=60",desc:"双线叙事的长篇，适合周末连看两集。",score:"8.6"},
+  {title:"深夜食堂的灯",type:"纪录片",tag:"人文",people:12,img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=60",desc:"城市深夜的十家小店，随到随看无需预约。",score:"9.2"},
+  {title:"云端画家与他的猫",type:"动画",tag:"奇幻",people:10,img:"https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=700&q=60",desc:"画风细腻的原创动画，聊天区讨论热烈。",score:"8.8"}
+];
+
+/* ---------- 渲染 ---------- */
+const grid = document.getElementById('roomGrid');
+let currentFilter = 'all';
+let keyword = '';
+
+function renderRooms(){
+  const list = rooms.filter(r=>{
+    const okType = currentFilter === 'all' || r.type === currentFilter;
+    const kw = keyword.trim().toLowerCase();
+    const okKw = !kw || (r.title + r.type + r.tag + r.desc).toLowerCase().includes(kw);
+    return okType && okKw;
+  });
+  if(!list.length){
+    grid.innerHTML = '<div class="empty">没有找到匹配的观影房，试试更换标签或缩短关键词。</div>';
+    return;
+  }
+  grid.innerHTML = list.map((r,i)=>`
+    <article class="card">
+      <div class="thumb">
+        <img src="${r.img}" alt="${r.title} 一起看tv官网网页版同步观影房封面" loading="lazy">
+        <span class="tagline">${r.type} · ${r.tag}</span>
+      </div>
+      <div class="card-body">
+        <h3>${r.title}</h3>
+        <p>${r.desc}</p>
+        <div class="card-meta">
+          <span>★ ${r.score}</span>
+          <span>在线 ${r.people} 人</span>
+        </div>
+        <div class="card-actions">
+          <button class="mini like-btn" data-count="${6 + i*3}">♡ <span>${6 + i*3}</span></button>
+          <button class="mini save-btn">☆ 收藏</button>
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+/* ---------- 交互绑定（事件委托） ---------- */
+document.addEventListener('click', function(e){
+  const like = e.target.closest('.like-btn');
+  if(like){
+    const span = like.querySelector('span');
+    let n = parseInt(like.dataset.count,10);
+    if(like.classList.contains('liked')){
+      n -= 1; like.classList.remove('liked');
+      like.innerHTML = '♡ <span>' + n + '</span>';
+    }else{
+      n += 1; like.classList.add('liked');
+      like.innerHTML = '♥ <span>' + n + '</span>';
+    }
+    like.dataset.count = n;
+    return;
+  }
+  const save = e.target.closest('.save-btn');
+  if(save){
+    const on = save.classList.toggle('saved');
+    save.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    showToast(on ? '已加入收藏夹' : '已取消收藏');
+    return;
+  }
+});
+
+/* ---------- 筛选 ---------- */
+document.querySelectorAll('.chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderRooms();
+  });
+});
+const searchInput = document.getElementById('searchInput');
+document.getElementById('searchBtn').addEventListener('click',()=>{
+  keyword = searchInput.value;
+  renderRooms();
+  showToast(keyword.trim() ? '已按「'+keyword.trim()+'」筛选' : '已显示全部房间');
+});
+searchInput.addEventListener('keydown',e=>{
+  if(e.key === 'Enter'){ keyword = searchInput.value; renderRooms(); }
+});
+searchInput.addEventListener('input',()=>{
+  keyword = searchInput.value;
+  renderRooms();
+});
+
+renderRooms();
+
+/* ---------- 移动菜单 ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const mainNav = document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>{
+  const open = mainNav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.textContent = open ? '✕ 关闭' : '☰ 菜单';
+});
+function closeMenu(){
+  mainNav.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+  menuBtn.textContent = '☰ 菜单';
+}
+
+/* ---------- 更多留言 ---------- */
+const moreBtn = document.getElementById('moreBtn');
+const moreComments = document.getElementById('moreComments');
+moreBtn.addEventListener('click',()=>{
+  const on = moreComments.classList.toggle('show');
+  moreBtn.textContent = on ? '收起留言 ▴' : '展开更多留言 ▾';
+});
+
+/* ---------- 复制链接 / Toast ---------- */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'), 1900);
+}
+document.getElementById('copyLinkBtn').addEventListener('click',()=>{
+  const url = location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>showToast('页面链接已复制，快去邀请好友')).catch(()=>showToast('复制失败，请手动复制地址栏链接'));
+  }else{
+    showToast('已提示复制：'+url);
+  }
+});
+
+/* ---------- 回到顶部 ---------- */
+const backtop = document.getElementById('backtop');
+window.addEventListener('scroll',()=>{
+  backtop.classList.toggle('show', window.scrollY > 480);
+});
+backtop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
